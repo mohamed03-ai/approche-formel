@@ -16,16 +16,24 @@ PROPERTIES
 
 VARIABLES
     PAT_HOS,
-    occupation
+    occupation,
+    PAT_ATT
 
 INVARIANT
     /* patients en hospitalisation */
     PAT_HOS <: PATIENTS &
     /* un patient occupe un et un seul lit, un lit au plus un patient */
-    occupation : PAT_HOS >-> 1..maxLit
+    occupation : PAT_HOS >-> 1..maxLit &
+    /* file d'attente FIFO, sans doublon */
+    PAT_ATT : iseq(PATIENTS) &
+    /* un patient est soit hospitalise, soit en attente */
+    ran(PAT_ATT) /\ PAT_HOS = {} &
+    /* personne n'attend tant qu'un lit est libre */
+    (PAT_ATT /= [] => ran(occupation) = 1..maxLit)
 
 INITIALISATION
     PAT_HOS := {} ||
-    occupation := {}
+    occupation := {} ||
+    PAT_ATT := []
 
 END
