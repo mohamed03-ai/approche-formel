@@ -48,4 +48,15 @@ INITIALISATION
     archive := {} ||
     patients_archives := {}
 
+OPERATIONS
+
+    /* affecte le soin ss au patient hospitalise pp */
+    prescrire(ss, pp) =
+    PRE
+        ss : SOINS &
+        pp : PAT_HOS
+    THEN
+        soins := soins \/ {pp |-> ss}
+    END
+
 END
