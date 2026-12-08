@@ -58,5 +58,33 @@ OPERATIONS
     THEN
         soins := soins \/ {pp |-> ss}
     END
+    ;
+
+    /* hospitalise pp s'il reste un lit, sinon le met en attente (lt = 0) */
+    lt, res <-- hospitaliser(pp) =
+    PRE
+        pp : PATIENTS &
+        pp /: PAT_HOS &
+        pp /: ran(PAT_ATT)
+    THEN
+        IF ran(occupation) /= 1..maxLit
+        THEN
+            ANY lit, soins_init
+            WHERE
+                lit : 1..maxLit - ran(occupation) &
+                soins_init <: SOINS
+            THEN
+                PAT_HOS := PAT_HOS \/ {pp} ||
+                occupation := occupation \/ {pp |-> lit} ||
+                soins := soins \/ ({pp} * soins_init) ||
+                lt := lit ||
+                res := hospitalise
+            END
+        ELSE
+            PAT_ATT := PAT_ATT <- pp ||
+            lt := 0 ||
+            res := attente
+        END
+    END
 
 END
