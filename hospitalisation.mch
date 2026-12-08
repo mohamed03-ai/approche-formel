@@ -86,5 +86,33 @@ OPERATIONS
             res := attente
         END
     END
+    ;
+
+    /* sortie et archivage de pp ; le lit va au premier patient en attente */
+    lt <-- sortir(pp) =
+    PRE
+        pp : PAT_HOS
+    THEN
+        lt := occupation(pp) ||
+        archive := archive \/ ({pp} <| soins) ||
+        patients_archives := patients_archives \/ {pp} ||
+        IF PAT_ATT = []
+        THEN
+            PAT_HOS := PAT_HOS - {pp} ||
+            occupation := {pp} <<| occupation ||
+            soins := {pp} <<| soins
+        ELSE
+            ANY soins_init
+            WHERE
+                soins_init <: SOINS
+            THEN
+                PAT_HOS := (PAT_HOS - {pp}) \/ {first(PAT_ATT)} ||
+                occupation := ({pp} <<| occupation)
+                              \/ {first(PAT_ATT) |-> occupation(pp)} ||
+                soins := ({pp} <<| soins) \/ ({first(PAT_ATT)} * soins_init) ||
+                PAT_ATT := tail(PAT_ATT)
+            END
+        END
+    END
 
 END
