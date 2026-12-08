@@ -71,7 +71,7 @@ OPERATIONS
         THEN
             ANY lit, soins_init
             WHERE
-                lit : 1..maxLit - ran(occupation) &
+                lit : (1..maxLit) - ran(occupation) &
                 soins_init <: SOINS
             THEN
                 PAT_HOS := PAT_HOS \/ {pp} ||
