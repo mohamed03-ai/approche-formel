@@ -1,14 +1,26 @@
 # Scénarios de vérification
 
-**État : à exécuter.** Aucun résultat n'a encore été observé.
+**État :** Atelier B exécuté le 8 décembre 2026 ; scénarios ProB à exécuter.
 
 ## Atelier B
 
 | Vérification | Résultat |
 |---|---|
-| Type-check de `hospitalisation.mch` | à faire |
-| Génération des obligations de preuve | à faire |
-| Prouveur automatique (prouvées / total) | à faire |
+| Type-check de `hospitalisation.mch` | OK |
+| Génération des obligations de preuve | OK, 36 obligations |
+| Prouveur automatique, forces 0 et 1 (prouvées / total) | 29 / 36 |
+
+Les 7 obligations non prouvées automatiquement :
+
+| Obligation | Ce qu'il faut montrer |
+|---|---|
+| `hospitaliser.2` | `occupation` reste une injection après ajout de `pp` |
+| `hospitaliser.6` | la file reste sans doublon après ajout de `pp` |
+| `sortir.4` | `soins` reste limité aux hospitalisés (file vide) |
+| `sortir.9` | `occupation` reste une injection après réattribution du lit |
+| `sortir.10` | la queue de la file reste sans doublon |
+| `sortir.11` | aucun patient à la fois hospitalisé et en attente |
+| `sortir.13` | `soins` reste limité aux hospitalisés (file non vide) |
 
 ## ProB (maxLit = 2, trois patients P1, P2, P3)
 
