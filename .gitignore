@@ -1,0 +1,7 @@
+# Enonce et rapport final (contiennent des donnees personnelles)
+*.pdf
+
+# Projet Atelier B
+bdp/
+lang/
+*.db
